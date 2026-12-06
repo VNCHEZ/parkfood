@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkUA Фермерське</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружня, проста, як оголошення сусідам — без «маркетингу»
+   IDEA: яскрава картонна коробка з-під яєць, що стоїть під знаком паркінгу «P»
+   PICTURE: SVG — лоток яєць + знак P, бренд ParkUA
+   COLOUR/TYPE: темно-синій ParkUA #173358, жовтий #F5A61A, білий; Arimo (метрично = LiberationSans)
+   LAYOUT: перший екран — заголовок + картинка, далі «як це працює», асортимент, умови, форма */
+:root{color-scheme:light dark;--navy:#173358;--y:#F5A61A;--bg:light-dark(#ffffff,#0f2340);--ink:light-dark(#14243b,#eef2f8);--mut:light-dark(#55657c,#a9b6c9);--card:light-dark(#f3f5f9,#173358);--line:light-dark(#dde3ec,#2a4670)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arimo,"Liberation Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.brand{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:15px;color:var(--y)}
+.brand b{background:var(--y);color:var(--navy);border-radius:6px;padding:2px 8px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:14px 0 14px}
+.hero p{font-size:17px;color:#d4deec;margin:0 0 22px;max-width:30em}
+.cta{display:inline-block;background:var(--y);color:var(--navy);font-weight:700;padding:14px 22px;border-radius:12px;text-decoration:none;min-height:44px}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.art{width:100%;max-width:440px;justify-self:center}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.art{max-width:320px;order:-1}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="brand"><b>ParkUA</b> Фермерське</span>
+      <h1>Фермерські продукти з доставкою на ваш паркінг</h1>
+      <p>Від прямих виробників, натуральне. Замовляєте заздалегідь — забираєте на паркінгу, поки йдете до авто.</p>
+      <a class="cta" href="#order">Залишити замовлення</a>
+    </div>
+    <svg class="art" viewBox="0 0 400 320" role="img" aria-label="Лоток фермерських яєць під знаком паркінгу">
+      <defs>
+        <linearGradient id="egg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#e9c99a"/></linearGradient>
+        <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a77a"/><stop offset="1" stop-color="#9c7a50"/></linearGradient>
+        <g id="e"><ellipse cx="0" cy="0" rx="22" ry="28" fill="url(#egg)"/><ellipse cx="-7" cy="-10" rx="6" ry="9" fill="#fff" opacity=".7"/></g>
+      </defs>
+      <rect x="292" y="20" width="12" height="170" rx="4" fill="#8aa0bf"/>
+      <rect x="250" y="12" width="96" height="96" rx="16" fill="#F5A61A"/>
+      <text x="298" y="88" text-anchor="middle" font-family="Arimo,Arial" font-weight="700" font-size="74" fill="#173358">P</text>
+      <ellipse cx="190" cy="292" rx="170" ry="16" fill="#000" opacity=".25"/>
+      <path d="M40 190 L340 190 L322 284 L58 284 Z" fill="url(#box)"/>
+      <path d="M40 190 L340 190 L336 206 L44 206 Z" fill="#e2c697"/>
+      <use href="#e" x="86" y="176"/><use href="#e" x="140" y="172"/><use href="#e" x="194" y="176"/><use href="#e" x="248" y="172"/><use href="#e" x="302" y="176"/>
+      <path d="M58 236 Q190 222 322 236" stroke="#7d5f3b" stroke-width="3" fill="none" opacity=".5"/>
+      <text x="190" y="266" text-anchor="middle" font-family="Arimo,Arial" font-weight="700" font-size="20" fill="#fff6e8">з села — на паркінг</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:16px;padding:18px}
+.steps .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--navy);font-weight:700;margin-bottom:8px}
+.steps h3{font-size:18px;margin-bottom:4px}.steps p{margin:0;color:var(--mut)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Як це працює</h2>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<style>
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}
+.item{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:18px}.item p{margin:0;color:var(--mut);font-size:15px}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tag.now{background:var(--y);color:var(--navy)}.tag.soon{background:var(--card);color:var(--mut)}
+.price{font-weight:700;white-space:nowrap;margin-top:auto}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Що можна замовити</h2>
+  <div class="cat" id="cat"></div>
+</div></section>
+
+<style>
+.cond{background:var(--card)}
+.cond ul{margin:16px 0 0;padding-left:20px;display:grid;gap:8px}
+</style>
+<section class="band cond"><div class="wrap">
+  <h2>Умови</h2>
+  <ul id="terms"></ul>
+</div></section>
+
+<style>
+.form{max-width:560px;display:grid;gap:16px;margin-top:20px}
+label,legend{font-weight:600;font-size:15px}
+input,select{width:100%;font:16px Arimo,Arial,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{font-weight:600;border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer;min-height:44px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{color:var(--navy)}.seg label:has(input:checked){background:var(--y);border-color:var(--y)}
+.seg label:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:2px}
+button{font:700 16px Arimo,Arial,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px 20px;min-height:48px;cursor:pointer}
+:root[data-theme=dark] button{background:var(--y);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button{background:var(--y);color:var(--navy)}}
+.msg{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;font-size:15px}
+.send{display:none;gap:10px;flex-wrap:wrap;align-items:center}
+.send.on{display:flex}
+.note{color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="order"><div class="wrap">
+  <h2>Залишити замовлення</h2>
+  <p class="note">Ціни і дату першої видачі ще уточнюємо. Залиште заявку — напишемо вам, щойно все буде готово.</p>
+  <form class="form" id="f">
+    <div><label for="nm">Ваше ім'я</label><input id="nm" autocomplete="given-name" required></div>
+    <div><label for="pk">Ваш паркінг</label><select id="pk"></select></div>
+    <fieldset><legend>Як вас знайти — заповніть хоча б одне</legend>
+      <div><label for="pl">Номер паркомісця</label><input id="pl" inputmode="numeric" autocomplete="off" placeholder="напр. 55"></div>
+      <div><label for="ph">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX"></div>
+      <p class="note" id="err" role="alert" style="margin:0;color:#c0392b" hidden>Вкажіть номер паркомісця або телефон.</p>
+    </fieldset>
+    <fieldset><legend>Скільки яєць?</legend><div class="seg" id="eggs"></div>
+      <div><label for="eq">Або своя кількість, шт</label><input id="eq" inputmode="numeric" autocomplete="off" placeholder="напр. 40"></div>
+    </fieldset>
+    <fieldset id="want"><legend>Що ще вам цікаво?</legend></fieldset>
+    <button type="submit">Сформувати замовлення</button>
+    <div class="msg" id="out" hidden></div>
+    <div class="send" id="send">
+      <a class="cta" id="tg" href="#">Надіслати в Telegram</a>
+      <span class="note" id="copied"></span>
+    </div>
+  </form>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:#d4deec}
+footer a{color:var(--y)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.tel{white-space:nowrap;font-weight:700;color:#fff}
+</style>
+<footer class="band"><div class="wrap">
+  <div><b style="color:#fff">ParkUA</b> · паркую вигідно<br>Графік і новини — в каналі <a href="https://t.me/parkinua">t.me/parkinua</a></div>
+  <div>Телефон / Telegram / Viber<br><span class="tel">098 151 79 12</span></div>
+</div></footer>
+
+<script>
+{
+/* ===== ДАНІ: міняйте тут — ціни, графік, умови ===== */
+const PHONE_INTL = "+380981517912";
+const STEPS = [
+  ["Замовляєте", "До п'ятниці, 20:00 — через форму нижче або в Telegram."],
+  ["Привозимо", "Отримуємо від виробника свіже, рівно під ваше замовлення."],
+  ["Забираєте", "У понеділок на вашому паркінгу, у визначений час."]
+];
+const ITEMS = [
+  {name:"Яйця фермерські", note:"Від прямого виробника. Лотки по 10, 20, 30 шт.", price:"ціна — скоро", now:true},
+  {name:"Молоко, ряженка, сметана, сир", note:"Фермерська молочка.", price:"незабаром"},
+  {name:"Вершкове масло", note:"Від виробника, Веселинове.", price:"незабаром"},
+  {name:"Овочі з теплиць", note:"Свіжі, сезонні.", price:"навесні"}
+];
+const TERMS = [
+  "Лише прямі виробники, натуральна продукція.",
+  "Привозимо рівно під замовлення — без залежаного товару.",
+  "Видача на паркінгу у визначений час; точне вікно пишемо напередодні.",
+  "Якщо щось не сподобалось — напишіть, розберемося."
+];
+const PARKINGS = ["Бажана 16-А","Каховська","Славутич 1","Славутич 2","Інший паркінг"];
+const EGGS = ["10 шт","20 шт","30 шт"];
+const WANT = ["Молочка","Вершкове масло","Овочі навесні"];
+/* ===== кінець даних ===== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("#steps").innerHTML = STEPS.map((s,i)=>`<li><span class="n">${i+1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join("");
+$("#cat").innerHTML = ITEMS.map(it=>`<div class="item"><span class="tag ${it.now?"now":"soon"}">${it.now?"Стартуємо з цього":"Незабаром"}</span><h3>${esc(it.name)}</h3><p>${esc(it.note)}</p><span class="price">${esc(it.price)}</span></div>`).join("");
+$("#terms").innerHTML = TERMS.map(t=>`<li>${esc(t)}</li>`).join("");
+$("#pk").innerHTML = PARKINGS.map(p=>`<option>${esc(p)}</option>`).join("");
+$("#eggs").innerHTML = EGGS.map((e,i)=>`<label><input type="radio" name="eggs" value="${esc(e)}"${i===0?" checked":""}><span>${esc(e)}</span></label>`).join("");
+$("#want").insertAdjacentHTML("beforeend", WANT.map(w=>`<label class="chk"><input type="checkbox" value="${esc(w)}"> ${esc(w)}</label>`).join(""));
+
+const tgLink = "https://t.me/" + PHONE_INTL;
+let text = "";
+
+$("#f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#nm").value.trim();
+  if (!name) { $("#nm").focus(); return; }
+  const place = $("#pl").value.trim(), phone = $("#ph").value.trim();
+  if (!place && !phone) { $("#err").hidden = false; $("#pl").focus(); return; }
+  $("#err").hidden = true;
+  const own = $("#eq").value.trim();
+  const eggs = own ? own + " шт" : ((document.querySelector('input[name=eggs]:checked')||{}).value || "");
+  const want = [...document.querySelectorAll('#want input:checked')].map(x=>x.value);
+  text = "Замовлення ParkUA Фермерське\n" +
+    "Ім'я: " + name + "\n" +
+    "Паркінг: " + $("#pk").value + "\n" +
+    "Паркомісце: " + (place || "—") + "\n" +
+    "Телефон: " + (phone || "—") + "\n" +
+    "Яйця: " + eggs + "\n" +
+    "Ще цікаво: " + (want.length ? want.join(", ") : "—");
+  const out = $("#out"); out.textContent = text; out.hidden = false;
+  $("#tg").href = tgLink;
+  $("#send").classList.add("on");
+  $("#copied").textContent = "Текст скопіюється — вставте його в чат.";
+});
+
+$("#tg").addEventListener("click", () => {
+  if (!text || !navigator.clipboard) return;
+  navigator.clipboard.writeText(text).then(
+    () => { $("#copied").textContent = "Скопійовано ✓ Вставте в чат Telegram."; },
+    () => { $("#copied").textContent = "Скопіюйте текст вище вручну."; }
+  );
+});
+}
+</script>
+</body>
+</html>
