@@ -30,11 +30,13 @@ h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
 .brand b{background:var(--y);color:var(--navy);border-radius:6px;padding:2px 8px}
 .top h1{font-size:clamp(28px,7vw,40px);margin:10px 0 6px}
 .top p{margin:0;color:#d4deec;font-size:16px}
+.top .price{margin-top:10px;color:#fff;font-size:17px}.top .price b{color:var(--y);white-space:nowrap}
 </style>
 <header class="band top"><div class="wrap">
   <span class="brand"><b>ParkUA</b> Фермерське</span>
   <h1>Фермерські продукти на ваш паркінг</h1>
   <p>Замовте за 30 секунд — заберете на своєму паркінгу.</p>
+  <p class="price">Яйця С1 — <b>65 грн</b> · С2 — <b>55 грн</b> за 10 шт</p>
 </div></header>
 
 <style>
@@ -70,6 +72,9 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
         <div><label for="pl" class="opt">Номер місця</label><input id="pl" inputmode="numeric" autocomplete="off" placeholder="напр. 55"></div>
         <div><label for="ph" class="opt">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX"></div>
       </div>
+    </fieldset>
+    <fieldset><legend>Які яйця?</legend>
+      <div class="seg" id="cat2"></div>
     </fieldset>
     <fieldset><legend>Скільки яєць?</legend>
       <div class="seg" id="eggs"></div>
@@ -132,7 +137,7 @@ const STEPS = [
   "Забираєте в понеділок на своєму паркінгу."
 ];
 const ITEMS = [
-  ["Яйця фермерські","лотки по 10, 20, 30 шт",true],
+  ["Яйця від виробника","С1 — 65 грн, С2 — 55 грн за 10 шт",true],
   ["Молоко, ряженка, сметана, сир","фермерська молочка",false],
   ["Вершкове масло","від виробника",false],
   ["Овочі з теплиць","навесні",false]
@@ -144,6 +149,7 @@ const TERMS = [
 ];
 const PARKINGS = ["Бажана 16-А","Каховська","Славутич 1","Славутич 2","Інший паркінг"];
 const EGGS = ["10 шт","20 шт","30 шт"];
+const CATS = [["С1",6.5,"крупніші"],["С2",5.5,"дрібніші"]]; /* категорія, ціна за 1 шт, грн */
 const WANT = ["Молочка","Вершкове масло","Овочі навесні"];
 /* ===== кінець даних ===== */
 
@@ -151,6 +157,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 $("#pk").innerHTML = PARKINGS.map(p=>`<option>${esc(p)}</option>`).join("");
+$("#cat2").innerHTML = CATS.map(([c,p,d])=>`<label><input type="radio" name="cat" value="${esc(c)}"><span>${esc(c)} · ${esc(String(p*10))} грн/10 <span class="opt">${esc(d)}</span></span></label>`).join("");
 $("#eggs").innerHTML = EGGS.map(e=>`<label><input type="radio" name="eggs" value="${esc(e)}"><span>${esc(e)}</span></label>`).join("");
 $("#want").insertAdjacentHTML("beforeend", WANT.map(w=>`<label class="chk"><input type="checkbox" value="${esc(w)}"> ${esc(w)}</label>`).join(""));
 $("#steps").innerHTML = STEPS.map((s,i)=>`<li><span class="n">${i+1}</span><span>${esc(s)}</span></li>`).join("");
@@ -177,13 +184,22 @@ $("#f").addEventListener("submit", e => {
   const want = [...document.querySelectorAll('#want input:checked')].map(x=>x.value);
   if (!place && !phone) { showErr("Вкажіть номер місця або телефон."); return; }
   if (!own && !pick && !want.length) { showErr("Оберіть кількість яєць або що вам цікаво."); return; }
+  const cat = (document.querySelector('input[name=cat]:checked')||{}).value || "";
+  if ((own || pick) && !cat) { showErr("Оберіть яйця: С1 або С2."); return; }
+  const qty = parseInt(own || pick, 10);
+  const unit = (CATS.find(c => c[0] === cat) || [])[1];
+  let eggLine = "—";
+  if (own || pick) {
+    eggLine = cat + ", " + (own ? own + " шт" : pick);
+    if (qty > 0 && unit) eggLine += " — " + String(Math.round(qty * unit * 100) / 100).replace(".", ",") + " грн";
+  }
   const name = $("#nm").value.trim();
   const text = "Замовлення ParkUA Фермерське\n" +
     (name ? "Ім'я: " + name + "\n" : "") +
     "Паркінг: " + $("#pk").value + "\n" +
     (place ? "Місце: " + place + "\n" : "") +
     (phone ? "Телефон: " + phone + "\n" : "") +
-    "Яйця: " + (own ? own + " шт" : (pick || "—")) + "\n" +
+    "Яйця: " + eggLine + "\n" +
     "Ще цікаво: " + (want.length ? want.join(", ") : "—");
   const url = link(text);
   $("#out").textContent = text;
